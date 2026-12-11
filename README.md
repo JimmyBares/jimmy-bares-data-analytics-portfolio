@@ -1,2 +1,30 @@
-# jimmy-bares-data-analytics-portfolio
-Employer-friendly portfolio of Python, pandas, and SQL data analytics practice projects.
+# Jimmy Bares — Data Analytics Portfolio
+
+A lightweight, responsive portfolio site highlighting selected Python, pandas, and SQL learning exercises. The projects are described accurately as coursework/practice—not professional engagements—and example datasets are labeled as illustrative.
+
+## Contents
+
+- `index.html` — accessible, responsive portfolio with project summaries, code explanations, and an inline illustrative chart.
+- `examples/pandas_series.py` — pandas Series and DataFrame practice.
+- `examples/inventory_summary.py` — dictionary updates and descriptive summaries.
+- `examples/weekly_incident_counts.sql` — SQL date bucketing and aggregation exercise.
+
+## Preview locally
+
+Open `index.html` in a browser. The site has no build step or external runtime dependencies. The Python examples require Python 3 and pandas:
+
+```sh
+python -m pip install pandas
+python examples/pandas_series.py
+python examples/inventory_summary.py
+```
+
+The SQL example uses a table referenced in the original exercise. The dataset itself was not in the uploaded archive, and the query may need syntax changes for a different SQL engine.
+
+## Publish with GitHub Pages
+
+Create a public GitHub repository, upload the contents of this folder to its default branch, then enable **Settings → Pages** and select **Deploy from a branch**, the default branch, and `/(root)`. The shareable site URL will be:
+
+`https://jimmybares.github.io/REPOSITORY-NAME/`
+
+The uploaded archive also contained notebooks and answer documents; this site uses a curated set of examples rather than publishing every original file.

@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jimmy Bares' data analytics learning portfolio: Python, pandas, SQL, and clear, reproducible data workflows.">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Jimmy Bares — Data Analytics Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172521;
+      --muted: #64716c;
+      --paper: #f5f4ef;
+      --card: #fffefa;
+      --line: #dedfd5;
+      --green: #176b52;
+      --green-dark: #104c3c;
+      --lime: #d7ed9f;
+      --blue: #dce9f0;
+      --orange: #e8a05e;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.6 var(--sans);
+    }
+
+    a { color: var(--green-dark); }
+    a:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 21px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+      text-decoration: none;
+    }
+
+    .nav { display: flex; gap: 24px; }
+    .nav a { color: var(--muted); font-size: 13px; font-weight: 650; text-decoration: none; }
+    .nav a:hover { color: var(--green); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr);
+      align-items: center;
+      gap: 56px;
+      padding: 76px 0 70px;
+    }
+
+    .eyebrow {
+      margin: 0 0 15px;
+      color: var(--green);
+      font: 700 11px/1.4 var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(42px, 7vw, 76px);
+      font-weight: 720;
+      letter-spacing: -.065em;
+      line-height: .99;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      margin: 25px 0 0;
+      color: #47544e;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
+    .tag {
+      padding: 6px 11px;
+      border: 1px solid #cdd7cf;
+      border-radius: 999px;
+      color: #335a4b;
+      font: 650 12px/1.3 var(--mono);
+    }
+
+    .hero-art {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: 0 14px 35px #19281c0b;
+    }
+
+    .hero-art svg, .chart svg { display: block; width: 100%; height: auto; }
+    .section { padding: 56px 0; border-top: 1px solid var(--line); }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -.045em;
+      line-height: 1.1;
+    }
+
+    .section-intro { max-width: 510px; margin: 0; color: var(--muted); font-size: 14px; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+
+    .project {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+    }
+
+    .project-wide { grid-column: 1 / -1; }
+    .project-top { display: flex; justify-content: space-between; gap: 14px; align-items: start; }
+    .number { color: var(--green); font: 700 12px/1.5 var(--mono); letter-spacing: .08em; }
+    .label {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #edf2e8;
+      color: #45674f;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    h3 { margin: 17px 0 8px; font-size: 22px; letter-spacing: -.035em; line-height: 1.2; }
+    .project > p { margin: 0; color: #59665f; font-size: 14px; }
+    .project .tags { margin-top: 16px; }
+    .project .tag { padding: 5px 9px; font-size: 10px; }
+
+    .chart {
+      margin: 20px 0 0;
+      padding: 17px;
+      border-radius: 13px;
+      background: #f2f4ed;
+    }
+
+    .chart figcaption { margin-top: 10px; color: var(--muted); font-size: 11px; }
+    details { margin-top: 18px; border-top: 1px solid var(--line); }
+    summary { padding: 14px 0 5px; color: var(--green-dark); cursor: pointer; font-size: 13px; font-weight: 700; }
+    summary:hover { color: var(--green); }
+
+    .explanation { padding: 9px 0 0; color: #4e5b55; font-size: 13px; }
+    .explanation p { margin: 0 0 10px; }
+
+    pre {
+      overflow-x: auto;
+      margin: 12px 0;
+      padding: 15px;
+      border-radius: 11px;
+      background: #172521;
+      color: #e9f1e7;
+      font: 12px/1.65 var(--mono);
+      tab-size: 4;
+    }
+
+    code { font-family: var(--mono); }
+    .code-link { display: inline-block; margin: 0 0 12px; font-size: 12px; font-weight: 700; }
+
+    .note {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      margin-top: 22px;
+      padding: 17px 19px;
+      border: 1px solid #cbd9ce;
+      border-radius: 13px;
+      background: #edf3ec;
+      color: #41534a;
+      font-size: 13px;
+    }
+
+    .note strong { color: var(--green-dark); }
+    .note-mark { color: var(--green); font: 700 16px/1 var(--mono); }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .about-grid p { margin: 0; color: #59665f; font-size: 15px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 9px; align-content: start; }
+    .skill-list span { padding: 8px 11px; border-radius: 9px; background: var(--blue); color: #315262; font-size: 12px; font-weight: 650; }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 25px 0 35px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; padding: 54px 0; }
+      .hero-art { max-width: 460px; }
+      .section-head { align-items: start; flex-direction: column; gap: 12px; }
+      .projects { grid-template-columns: 1fr; }
+      .project-wide { grid-column: auto; }
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .wrap { width: min(calc(100% - 28px), 1120px); }
+      .topbar { align-items: start; flex-direction: column; gap: 12px; }
+      .nav { gap: 17px; }
+      .project { padding: 20px; }
+      .footer { flex-direction: column; gap: 5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#home">Jimmy Bares <span aria-hidden="true">/</span> Portfolio</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#work">Selected work</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/JimmyBares" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="home" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">Data analytics · Learning portfolio</p>
+        <h1 id="intro-title">Making data easier to understand.</h1>
+        <p class="hero-copy">
+          I’m Jimmy Bares. This portfolio highlights my hands-on practice with Python, pandas,
+          and SQL—from organizing records to transforming data and explaining each step clearly.
+        </p>
+        <div class="tags" aria-label="Core tools">
+          <span class="tag">Python</span>
+          <span class="tag">pandas</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Jupyter</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 440 300" role="img" aria-labelledby="flow-title flow-desc">
+          <title id="flow-title">A simple analytics workflow</title>
+          <desc id="flow-desc">Records are organized, transformed, and summarized into insights.</desc>
+          <rect x="1" y="1" width="438" height="298" rx="17" fill="#f3f5ef"/>
+          <text x="25" y="38" fill="#64716c" font-family="monospace" font-size="11" letter-spacing="1.5">A CLEAR, REPEATABLE WORKFLOW</text>
+          <g transform="translate(24 76)">
+            <rect width="108" height="118" rx="12" fill="#fffefa" stroke="#dedfd5"/>
+            <circle cx="23" cy="24" r="13" fill="#d7ed9f"/>
+            <text x="19" y="28" fill="#176b52" font-family="monospace" font-size="11" font-weight="700">1</text>
+            <text x="15" y="59" fill="#172521" font-family="system-ui" font-size="14" font-weight="700">Collect</text>
+            <text x="15" y="81" fill="#64716c" font-family="system-ui" font-size="11">Tables &amp;</text>
+            <text x="15" y="97" fill="#64716c" font-family="system-ui" font-size="11">records</text>
+          </g>
+          <path d="M142 136h24m-8-7 8 7-8 7" fill="none" stroke="#8aa18d" stroke-width="2"/>
+          <g transform="translate(168 76)">
+            <rect width="108" height="118" rx="12" fill="#fffefa" stroke="#dedfd5"/>
+            <circle cx="23" cy="24" r="13" fill="#dce9f0"/>
+            <text x="19" y="28" fill="#315262" font-family="monospace" font-size="11" font-weight="700">2</text>
+            <text x="15" y="59" fill="#172521" font-family="system-ui" font-size="14" font-weight="700">Prepare</text>
+            <text x="15" y="81" fill="#64716c" font-family="system-ui" font-size="11">Clean &amp;</text>
+            <text x="15" y="97" fill="#64716c" font-family="system-ui" font-size="11">transform</text>
+          </g>
+          <path d="M286 136h24m-8-7 8 7-8 7" fill="none" stroke="#8aa18d" stroke-width="2"/>
+          <g transform="translate(312 76)">
+            <rect width="104" height="118" rx="12" fill="#fffefa" stroke="#dedfd5"/>
+            <circle cx="23" cy="24" r="13" fill="#f4dfc9"/>
+            <text x="19" y="28" fill="#98602d" font-family="monospace" font-size="11" font-weight="700">3</text>
+            <text x="15" y="59" fill="#172521" font-family="system-ui" font-size="14" font-weight="700">Summarize</text>
+            <text x="15" y="81" fill="#64716c" font-family="system-ui" font-size="11">Explain</text>
+            <text x="15" y="97" fill="#64716c" font-family="system-ui" font-size="11">the result</text>
+          </g>
+          <text x="25" y="253" fill="#176b52" font-family="monospace" font-size="12">PYTHON  /  PANDAS  /  SQL</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="wrap section" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Selected practice projects</p>
+          <h2 id="work-title">Work in progress, explained.</h2>
+        </div>
+        <p class="section-intro">
+          A curated selection from Python and analytics labs. Each walkthrough explains the
+          approach and links to a clean, readable example.
+        </p>
+      </div>
+
+      <div class="projects">
+        <article class="project">
+          <div class="project-top"><span class="number">01 / PANDAS</span><span class="label">Data structures</span></div>
+          <h3>Building tidy tables with pandas</h3>
+          <p>
+            Practiced turning lists and dictionaries into labeled Series and DataFrames, including
+            custom and repeated index labels. The examples demonstrate how tabular structure makes
+            records easier to inspect and work with.
+          </p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">DataFrames</span></div>
+          <details>
+            <summary>See the code and how it works</summary>
+            <div class="explanation">
+              <p>A Series stores values with an index; a DataFrame brings named columns together. Here, a small fictional employee table is assembled from columns of equal length.</p>
+              <pre><code>import pandas as pd
+
+employee_data = pd.DataFrame({
+    "Name": ["Alice", "Bob", "Charlie"],
+    "Age": [28, 35, 30],
+    "Department": ["HR", "IT", "Finance"],
+})
+print(employee_data.head())</code></pre>
+              <p><strong>Why it helps:</strong> named columns make each field clear, and <code>head()</code> provides a quick first look before deeper analysis.</p>
+              <a class="code-link" href="examples/pandas_series.py">Open the example source ↗</a>
+            </div>
+          </details>
+        </article>
+
+        <article class="project">
+          <div class="project-top"><span class="number">02 / PYTHON</span><span class="label">Data records</span></div>
+          <h3>Managing records with dictionaries</h3>
+          <p>
+            Explored key-value records, nested student data, safe lookups, and simple inventory
+            updates. The exercise turns individual records into a small, traceable summary.
+          </p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Dictionaries</span><span class="tag">Aggregation</span></div>
+          <figure class="chart">
+            <svg viewBox="0 0 420 150" role="img" aria-labelledby="inventory-title inventory-desc">
+              <title id="inventory-title">Illustrative inventory prices</title>
+              <desc id="inventory-desc">Four bars show laptop 800 dollars, monitor 220 dollars, keyboard 35 dollars, and mouse 17 dollars.</desc>
+              <g font-family="system-ui" font-size="11" fill="#64716c">
+                <text x="0" y="25">Laptop</text><text x="0" y="57">Monitor</text>
+                <text x="0" y="89">Keyboard</text><text x="0" y="121">Mouse</text>
+              </g>
+              <g fill="#176b52">
+                <rect x="72" y="12" width="260" height="17" rx="5"/>
+                <rect x="72" y="44" width="71.5" height="17" rx="5" fill="#568b6f"/>
+                <rect x="72" y="76" width="11.4" height="17" rx="5" fill="#91b894"/>
+                <rect x="72" y="108" width="5.6" height="17" rx="3" fill="#b9d1b3"/>
+              </g>
+              <g font-family="monospace" font-size="10" fill="#172521">
+                <text x="341" y="25">$800</text><text x="152" y="57">$220</text>
+                <text x="92" y="89">$35</text><text x="84" y="121">$17</text>
+              </g>
+            </svg>
+            <figcaption>Illustrative exercise values after updating the mouse price and adding a keyboard; not business or client data.</figcaption>
+          </figure>
+          <details>
+            <summary>See the code and how it works</summary>
+            <div class="explanation">
+              <p>A dictionary makes product names the lookup keys. After updating the exercise inventory, <code>sum()</code> and <code>max()</code> summarize its prices.</p>
+              <pre><code>inventory = {
+    "laptop": 800.0, "mouse": 17.0,
+    "monitor": 220.0, "keyboard": 35.0,
+}
+
+total = sum(inventory.values())
+highest = max(inventory.values())
+print(f"{len(inventory)} products · total ${total:.2f}")
+print(f"Highest price: ${highest:.2f}")</code></pre>
+              <p><strong>Why it helps:</strong> named keys make updates direct, while aggregating the values produces quick descriptive summaries.</p>
+              <a class="code-link" href="examples/inventory_summary.py">Open the example source ↗</a>
+            </div>
+          </details>
+        </article>
+
+        <article class="project project-wide">
+          <div class="project-top"><span class="number">03 / SQL</span><span class="label">Transform &amp; group</span></div>
+          <h3>Preparing incident data for weekly analysis</h3>
+          <p>
+            Practiced transforming a San Francisco incident table: formatting coordinates,
+            casting dates, standardizing category capitalization, and grouping records into weekly
+            counts. The source files contain query exercises, not the underlying dataset or
+            verified query results.
+          </p>
+          <div class="tags"><span class="tag">SQL</span><span class="tag">Date casting</span><span class="tag">Text cleanup</span><span class="tag">GROUP BY</span></div>
+          <details>
+            <summary>See a query and how it works</summary>
+            <div class="explanation">
+              <p>This query converts each date to a week start, counts rows per week, and orders the output chronologically.</p>
+              <pre><code>SELECT
+    CAST(DATE_TRUNC('week', CAST(date AS TIMESTAMP)) AS DATE)
+        AS week_start,
+    COUNT(*) AS incident_count
+FROM tutorial.sf_crime_incidents_2014_01
+GROUP BY 1
+ORDER BY 1;</code></pre>
+              <p><strong>Why it helps:</strong> date bucketing and aggregation turn individual records into a time-series summary. The table name and SQL syntax come from the practice material and may need adapting to another database.</p>
+              <a class="code-link" href="examples/weekly_incident_counts.sql">Open the example source ↗</a>
+            </div>
+          </details>
+        </article>
+      </div>
+
+      <aside class="note" aria-label="Portfolio context">
+        <span class="note-mark" aria-hidden="true">i</span>
+        <div><strong>About this portfolio:</strong> These are learning exercises and illustrative examples, not client engagements or production projects. The uploaded materials include practice notebooks and SQL answers; a referenced customer CSV was not included, so no customer-data results are claimed.</div>
+      </aside>
+    </section>
+
+    <section class="wrap section" id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <div><p class="eyebrow">About</p><h2 id="about-title">Curious, careful, and building.</h2></div>
+      </div>
+      <div class="about-grid">
+        <p>
+          I’m developing a foundation in data analytics by practicing how to structure information,
+          transform it consistently, and communicate what the code does. I aim to make the reasoning
+          visible—not just the final output.
+        </p>
+        <div class="skill-list" aria-label="Topics practiced">
+          <span>Python fundamentals</span><span>Loops &amp; functions</span><span>Dictionaries</span>
+          <span>pandas Series &amp; DataFrames</span><span>SQL text functions</span>
+          <span>Date grouping</span><span>Readable code</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Jimmy Bares · Data Analytics Learning Portfolio</span>
+    <a href="https://github.com/JimmyBares" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+  </footer>
+</body>
+</html>
