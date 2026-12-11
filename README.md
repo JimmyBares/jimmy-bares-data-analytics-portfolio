@@ -23,8 +23,8 @@ The SQL example uses a table referenced in the original exercise. The dataset it
 
 ## Publish with GitHub Pages
 
-Create a public GitHub repository, upload the contents of this folder to its default branch, then enable **Settings → Pages** and select **Deploy from a branch**, the default branch, and `/(root)`. The shareable site URL will be:
+The included GitHub Actions workflow deploys the site on pushes to `main`. If Pages is not enabled automatically, open **Settings → Pages** and choose **GitHub Actions** as the build and deployment source. The shareable site URL is:
 
-`https://jimmybares.github.io/REPOSITORY-NAME/`
+`https://jimmybares.github.io/jimmy-bares-data-analytics-portfolio/`
 
 The uploaded archive also contained notebooks and answer documents; this site uses a curated set of examples rather than publishing every original file.
