@@ -110,7 +110,7 @@
       box-shadow: 0 14px 35px #19281c0b;
     }
 
-    .hero-art svg, .chart svg { display: block; width: 100%; height: auto; }
+    .hero-art svg, .chart svg, .chart img { display: block; width: 100%; height: auto; }
     .section { padding: 56px 0; border-top: 1px solid var(--line); }
 
     .section-head {
@@ -169,6 +169,7 @@
     }
 
     .chart figcaption { margin-top: 10px; color: var(--muted); font-size: 11px; }
+    .case-study-charts { margin-top: 20px; gap: 16px; }
     details { margin-top: 18px; border-top: 1px solid var(--line); }
     summary { padding: 14px 0 5px; color: var(--green-dark); cursor: pointer; font-size: 13px; font-weight: 700; }
     summary:hover { color: var(--green); }
@@ -257,7 +258,7 @@
   <main>
     <section class="wrap hero" id="home" aria-labelledby="intro-title">
       <div>
-        <p class="eyebrow">Data analytics · Learning portfolio</p>
+        <p class="eyebrow">Data analytics · Project portfolio</p>
         <h1 id="intro-title">Making data easier to understand.</h1>
         <p class="hero-copy">
           I’m Jimmy Bares. This portfolio highlights my hands-on practice with Python, pandas,
@@ -310,18 +311,64 @@
     <section class="wrap section" id="work" aria-labelledby="work-title">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Selected practice projects</p>
-          <h2 id="work-title">Work in progress, explained.</h2>
+          <p class="eyebrow">Selected projects</p>
+          <h2 id="work-title">Analysis, methods, and evidence.</h2>
         </div>
         <p class="section-intro">
-          A curated selection from Python and analytics labs. Each walkthrough explains the
-          approach and links to a clean, readable example.
+          A dataset-driven case study, plus selected Python and SQL practice. Each walkthrough
+          explains the approach and links to reproducible code.
         </p>
       </div>
 
       <div class="projects">
+        <article class="project project-wide">
+          <div class="project-top"><span class="number">01 / DATA ANALYSIS</span><span class="label">Dataset case study</span></div>
+          <h3>What is associated with higher cereal ratings?</h3>
+          <p>
+            I analyzed 77 cereal products to explore how sugar, fiber, and calories relate to the
+            rating supplied in the workbook. The clearest pattern was a negative association between
+            sugar and rating, alongside a positive association between fiber and rating.
+          </p>
+          <div class="tags">
+            <span class="tag">77 cereals</span><span class="tag">Python</span>
+            <span class="tag">CSV analysis</span><span class="tag">Pearson correlation</span>
+            <span class="tag">SVG charts</span>
+          </div>
+          <div class="about-grid case-study-charts">
+            <figure class="chart">
+              <img src="assets/cereal_sugar_rating.svg" alt="Scatter plot showing cereal sugar per serving and supplied rating, with a negative association across 76 valid sugar values.">
+              <figcaption>Sugar vs. supplied rating: Pearson r = -0.764 (n = 76).</figcaption>
+            </figure>
+            <figure class="chart">
+              <img src="assets/top_rated_cereals.svg" alt="Horizontal bar chart of the five cereals with highest ratings in the supplied dataset.">
+              <figcaption>Top five products by the workbook's rating field; All-Bran with Extra Fiber ranks highest at 93.7.</figcaption>
+            </figure>
+          </div>
+          <div class="tags">
+            <span class="tag">Fiber vs. rating: r = +0.584 (n = 77)</span>
+            <span class="tag">Calories vs. rating: r = -0.517 (n = 77)</span>
+          </div>
+          <details>
+            <summary>See the question, analysis, and interpretation</summary>
+            <div class="explanation">
+              <p><strong>Question:</strong> Which nutrition fields move most consistently with the rating values in this workbook?</p>
+              <p><strong>Approach:</strong> I reviewed the 77 records, treated <code>-1</code> as missing for nutrition fields that use it, and calculated Pearson correlations against the supplied rating. Sugar has one missing value, leaving 76 valid pairs; fiber and calories have 77.</p>
+              <pre><code>n, sugar_rating_r = pearson(rows, "sugars")
+fiber_n, fiber_rating_r = pearson(rows, "fiber")
+
+print(f"Sugar: n={n}, r={sugar_rating_r:.3f}")
+print(f"Fiber: n={fiber_n}, r={fiber_rating_r:.3f}")</code></pre>
+              <p><strong>Finding:</strong> In this dataset, sugar has a strong negative linear association with rating (r = -0.764), while fiber has a moderate positive association (r = +0.584). Correlation describes association, not causation.</p>
+              <p><strong>Limitations:</strong> The workbook did not include source attribution or a definition for its rating field. These results describe the supplied data only and are not nutritional or medical advice.</p>
+              <a class="code-link" href="examples/cereal_analysis.py">Analysis code ↗</a>
+              <a class="code-link" href="data/cereal_data.csv">Dataset CSV ↗</a>
+              <a class="code-link" href="data/README.md">Data notes ↗</a>
+            </div>
+          </details>
+        </article>
+
         <article class="project">
-          <div class="project-top"><span class="number">01 / PANDAS</span><span class="label">Data structures</span></div>
+          <div class="project-top"><span class="number">02 / PANDAS</span><span class="label">Data structures</span></div>
           <h3>Building tidy tables with pandas</h3>
           <p>
             Practiced turning lists and dictionaries into labeled Series and DataFrames, including
@@ -348,7 +395,7 @@ print(employee_data.head())</code></pre>
         </article>
 
         <article class="project">
-          <div class="project-top"><span class="number">02 / PYTHON</span><span class="label">Data records</span></div>
+          <div class="project-top"><span class="number">03 / PYTHON</span><span class="label">Data records</span></div>
           <h3>Managing records with dictionaries</h3>
           <p>
             Explored key-value records, nested student data, safe lookups, and simple inventory
@@ -396,7 +443,7 @@ print(f"Highest price: ${highest:.2f}")</code></pre>
         </article>
 
         <article class="project project-wide">
-          <div class="project-top"><span class="number">03 / SQL</span><span class="label">Transform &amp; group</span></div>
+          <div class="project-top"><span class="number">04 / SQL</span><span class="label">Transform &amp; group</span></div>
           <h3>Preparing incident data for weekly analysis</h3>
           <p>
             Practiced transforming a San Francisco incident table: formatting coordinates,
@@ -425,7 +472,7 @@ ORDER BY 1;</code></pre>
 
       <aside class="note" aria-label="Portfolio context">
         <span class="note-mark" aria-hidden="true">i</span>
-        <div><strong>About this portfolio:</strong> These are learning exercises and illustrative examples, not client engagements or production projects. The uploaded materials include practice notebooks and SQL answers; a referenced customer CSV was not included, so no customer-data results are claimed.</div>
+        <div><strong>About this portfolio:</strong> The cereal case study analyzes the workbook provided for this portfolio; it is an independent practice project, not client work. Other examples are learning exercises. Dataset limits and the unknown origin of its rating field are documented alongside the analysis.</div>
       </aside>
     </section>
 

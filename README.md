@@ -8,15 +8,23 @@ A lightweight, responsive portfolio site highlighting selected Python, pandas, a
 - `examples/pandas_series.py` — pandas Series and DataFrame practice.
 - `examples/inventory_summary.py` — dictionary updates and descriptive summaries.
 - `examples/weekly_incident_counts.sql` — SQL date bucketing and aggregation exercise.
+- `examples/cereal_analysis.py` — reproducible cereal rating analysis and SVG chart generation.
+- `data/cereal_data.csv` — 77 records converted from the uploaded cereal workbook; see `data/README.md` for limitations.
 
 ## Preview locally
 
-Open `index.html` in a browser. The site has no build step or external runtime dependencies. The Python examples require Python 3 and pandas:
+Open `index.html` in a browser. The site has no build step or external runtime dependencies. The cereal analysis and inventory example require only Python 3:
+
+```sh
+python examples/cereal_analysis.py
+python examples/inventory_summary.py
+```
+
+The pandas example requires Python 3 and pandas:
 
 ```sh
 python -m pip install pandas
 python examples/pandas_series.py
-python examples/inventory_summary.py
 ```
 
 The SQL example uses a table referenced in the original exercise. The dataset itself was not in the uploaded archive, and the query may need syntax changes for a different SQL engine.

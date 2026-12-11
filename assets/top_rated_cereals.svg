@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="title desc">
+<title id="title">Five highest supplied cereal ratings</title>
+<desc id="desc">All-Bran with Extra Fiber, rating 93.7; Shredded Wheat 'n'Bran, rating 74.5; Shredded Wheat spoon size, rating 72.8; 100% Bran, rating 68.4; Shredded Wheat, rating 68.2.</desc>
+<style>text{font:12px system-ui,sans-serif;fill:#43534a}</style>
+<rect width="760" height="260" rx="12" fill="#f2f4ed"/>
+<text x="218" y="45" text-anchor="end">All-Bran with Extra Fiber</text><rect x="230" y="28" width="398.2" height="24" rx="5" fill="#176b52"/><text x="637.2" y="45">93.7</text><text x="218" y="89" text-anchor="end">Shredded Wheat &#x27;n&#x27;Bran</text><rect x="230" y="72" width="316.5" height="24" rx="5" fill="#176b52"/><text x="555.5" y="89">74.5</text><text x="218" y="133" text-anchor="end">Shredded Wheat spoon size</text><rect x="230" y="116" width="309.4" height="24" rx="5" fill="#176b52"/><text x="548.4" y="133">72.8</text><text x="218" y="177" text-anchor="end">100% Bran</text><rect x="230" y="160" width="290.7" height="24" rx="5" fill="#176b52"/><text x="529.7" y="177">68.4</text><text x="218" y="221" text-anchor="end">Shredded Wheat</text><rect x="230" y="204" width="290.0" height="24" rx="5" fill="#176b52"/><text x="529.0" y="221">68.2</text>
+</svg>
