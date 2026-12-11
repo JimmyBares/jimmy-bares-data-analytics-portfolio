@@ -322,15 +322,17 @@
 
       <div class="projects">
         <article class="project project-wide">
-          <div class="project-top"><span class="number">01 / DATA ANALYSIS</span><span class="label">Dataset case study</span></div>
-          <h3>What is associated with higher cereal ratings?</h3>
+          <div class="project-top"><span class="number">01 / LAB 1 · EXCEL + PYTHON</span><span class="label">Dataset case study</span></div>
+          <h3>Exploring the 80 Cereals dataset</h3>
           <p>
-            I analyzed 77 cereal products to explore how sugar, fiber, and calories relate to the
-            rating supplied in the workbook. The clearest pattern was a negative association between
-            sugar and rating, alongside a positive association between fiber and rating.
+            In this Lab 1 project, I explored the cereal worksheet in Excel, then used Python to
+            investigate how sugar, fiber, and calories relate to its supplied rating. The clearest
+            pattern was a negative association between sugar and rating, alongside a positive
+            association between fiber and rating.
           </p>
           <div class="tags">
-            <span class="tag">77 cereals</span><span class="tag">Python</span>
+            <span class="tag">77 cereal records · 16 columns</span><span class="tag">Excel</span>
+            <span class="tag">Python</span>
             <span class="tag">CSV analysis</span><span class="tag">Pearson correlation</span>
             <span class="tag">SVG charts</span>
           </div>
@@ -352,7 +354,8 @@
             <summary>See the question, analysis, and interpretation</summary>
             <div class="explanation">
               <p><strong>Question:</strong> Which nutrition fields move most consistently with the rating values in this workbook?</p>
-              <p><strong>Approach:</strong> I reviewed the 77 records, treated <code>-1</code> as missing for nutrition fields that use it, and calculated Pearson correlations against the supplied rating. Sugar has one missing value, leaving 76 valid pairs; fiber and calories have 77.</p>
+              <p><strong>Excel practice:</strong> The worksheet has 77 cereal records and 16 columns. Cell J8 contains <code>3</code> (the sugar value for Wheaties); P4 contains Golden Crisp's supplied rating, approximately <code>35.252444</code>.</p>
+              <p><strong>Analysis approach:</strong> I treated <code>-1</code> as missing for nutrition fields that use it, and calculated Pearson correlations against the supplied rating. Sugar has one missing value, leaving 76 valid pairs; fiber and calories have 77.</p>
               <pre><code>n, sugar_rating_r = pearson(rows, "sugars")
 fiber_n, fiber_rating_r = pearson(rows, "fiber")
 
